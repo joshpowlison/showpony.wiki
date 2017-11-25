@@ -40,6 +40,8 @@ Objects are the same for every medium, and with this option you can have multipl
 
 ### Optional object settings
 
+**query** allows you to save the current part in the URL inside of a querystring, like `example.com?part=1`. This will also let you load parts by the URL (if you go to `example.com?part=3` you'll start at part 3), and use the browser's back and forward buttons to return to previously read pages and proceed back. If set to `false`, none of the features previously mentioned go into effect. If set to a string, that string will determine the position; you can set the string to whatever you want (which also allows support for multiple Showpony querystrings on one page). Defaults to `"page"`.
+
 **loadingClass** is a class applied to the Showpony **window** element (*not* the actual browser window) while it is loading. You'll want to set the class values in your own css. Defaults to `null`.
 
 **scrubLoad** determines whether or not on scrubbing the timeline from the menu you will automatically load files as you scrub. This can result in a more dynamic experience that allows users to find exactly what they're looking for, but it can also be slow and take up a lot of your bandwidth unnecessarily. Defaults to `false`.
