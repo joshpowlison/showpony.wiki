@@ -23,13 +23,9 @@ Showpony's PHP is just to simplify things for people who aren't as into programm
 This is what a Showpony object looks like:
 
     new Showpony({
-        //Required values
         "window":document.getElementById("window-div")
         ,"parts":["0001.jpg","0002.jpg","0003.jpg","0004.jpg"]
         ,"path":"parts/"
-        //Optional values
-        ,"loadingClass":"className"
-        ,"scrubLoad":false
     });
 
 Objects are the same for every medium, and with this option you can have multiple Showpony objects on your page, without their code colliding with other Showpony objects.
