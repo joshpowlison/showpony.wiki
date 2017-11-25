@@ -1,4 +1,4 @@
-Showpony is a multimedia engine currently under development. Until things are more established (it's undergoing tons of tweaking still), this wiki will be pretty bare and potentially useless.
+Showpony is a multimedia engine currently under development. This wiki may be out of date or missing vital information right now. Please check the date and if it's too far back, be wary!
 
 Let me know if you'd like to contribute and help make it better!
 
