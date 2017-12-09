@@ -6,8 +6,6 @@ Let me know if you'd like to contribute and help make it better!
 
 # Setting up Showpony
 
-If you're unfamiliar or new to the world of webcode, follow this tutorial! It will make life much easier for you.
-
 ## 1. Download Showpony
 
 Go to [releases](https://github.com/Josh-Powlison/showpony/releases) and download the latest release. Click the link "Source code (zip)".
