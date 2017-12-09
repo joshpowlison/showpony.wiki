@@ -18,7 +18,7 @@ In parts-folder-files, you'll see an .htaccess file. This allows you to keep fil
 
 ## 3. Place your story files
 
-*Plop* The only requirement is that your files must be in alphabetical order to show correctly on the website.
+Plop the files into the folder! The only requirement here is that your files must be in alphabetical order to show correctly on the website. If you want to learn about more advanced settings, go to Story File Names.
 
 ## 5. Link to the files in your HTML file
 
