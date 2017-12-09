@@ -6,7 +6,7 @@ Let me know if you'd like to contribute and help make it better!
 
 # Setting up Showpony
 
-This is going to be an extremely thorough step-by-step. You ready?
+If you're unfamiliar or new to the world of webcode, follow this tutorial! It will make life much easier for you.
 
 ## 1. Download Showpony
 
