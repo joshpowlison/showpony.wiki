@@ -1,3 +1,5 @@
+# NOTE: The following is out of date. The Multimedia Engine (used for Kinetic Novels, Visual Novels, and Interactive Fiction) is still under heavy development and will likely look nothing like it does now or like it does below when it is completed. If you're interested in the basics, the below may hold true. The below is held as a general reference for the curious but is inaccurate and will likely become more inaccurate. #
+
 # Basics
 
 Write text on a line for it to go to the main textbox.
