@@ -18,7 +18,11 @@ In parts-folder-files, you'll see an .htaccess file. This allows you to keep fil
 
 ## 3. Place your story files
 
-Plop the files into the folder! The only requirement here is that your files must be in alphabetical order to show correctly on the website. If you want to learn about more advanced settings, go to Story File Names.
+Plop the files into the folder! The only requirement here is that your files must be in alphabetical order to show correctly on the website; alphabetically, your first file must come before your second file, and so on.
+
+One trick here is that Windows will order files a little differently than the code will: "1" will show up before "2", but "1" will not show up before "02"- leading zeroes are important if you start your filenames with numbers!!!!
+
+If you want to learn about more advanced settings, go to [Story File Names](https://github.com/Josh-Powlison/showpony/wiki/Story-File-Names).
 
 ## 5. Link to the files in your HTML file
 
@@ -58,4 +62,4 @@ A basic Showpony object takes 4 lines of JS. You can paste the following code be
 
 Just set the text after `path:` to "your-folder-name/". The quotes and the slash are important!!!!
 
-You should now have a functional Showpony in your webpage!
+You should now have a functional Showpony in your webpage! For more advanced features, check out [JavaScript Object](https://github.com/Josh-Powlison/showpony/wiki/JavaScript-Object), [Admin Access](https://github.com/Josh-Powlison/showpony/wiki/Admin-Access), and [Story File Names](https://github.com/Josh-Powlison/showpony/wiki/Story-File-Names)!
