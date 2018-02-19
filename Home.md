@@ -1,4 +1,4 @@
-For v0.2.0
+**v0.2.0+**
 
 Showpony is a multimedia engine for the web. This wiki may be out of date or missing vital information right now. Please check the date and if it's too far back, be wary!
 
