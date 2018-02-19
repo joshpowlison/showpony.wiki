@@ -1,3 +1,5 @@
+**v0.1.0+**
+
 # Setting it up
 
 Admin access can make it easier to add and update files for Showpony. Admin access is off by default for security purposes.
