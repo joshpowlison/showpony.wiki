@@ -1,3 +1,5 @@
+**v0.1.0+**
+
 # Sharing more info
 
 If you name your story files correctly, you can:
