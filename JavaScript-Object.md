@@ -1,5 +1,4 @@
-**v0.2.0+**
-
+**v0.2.0 - [~Dev Commit 25447593](https://github.com/joshpowlison/showpony/commit/25447593ea7e0a3dcef0730d6d02fb970b08ecd7)**
 # Sample Object
 
 Below, all the customizable settings and their defaults are displayed:
