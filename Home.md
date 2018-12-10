@@ -3,8 +3,8 @@
 # Easy Setup
 
 1. [Download Showpony's latest release](https://github.com/Josh-Powlison/showpony/releases) (click "Source code (zip)").
-2. Put the _showpony_ folder and the _files_ folder on your website.
-3. Put your story files into _files/en/_. Your files must be in alphabetical order. You can number them with leading zeroes to make this easy, like: "001.jpg", "002.jpg", "003.jpg", and so on.
+2. Put the _showpony_ folder and the _story_ folder on your website.
+3. Put your story files into _story/en/_. Your files must be in alphabetical order. You can number them with leading zeroes to make this easy, like: "001.jpg", "002.jpg", "003.jpg", and so on.
 4. Load _showpony.php_ in a sized div on your website.
     <div class="custom-class" style="width:640px;height:480px;">
         <script src="showpony/showpony.php"></script>
@@ -14,7 +14,7 @@ You should now have a functional Showpony in your webpage!
 
 # File Names
 
-At the core, your files just need to be in order. If all that you do is make sure that's set, your Showpony will work! But you can add quite a bit of useful info into filenames.
+At the core, your story files just need to be in order. If all that you do is make sure that's set, your Showpony will work! But you can add quite a bit of useful info into filenames.
 
 If you name your story files correctly, you can:
 
@@ -120,15 +120,15 @@ Not all characters are supported in Windows (dagnabit Windows!). If you want to 
 [lt] <
 ```
 
-# Required Files
+# Required Showpony Files
 
-You can remove module files you won't be using by going to _showpony/modules/_. Unused modules won't be loaded into Showpony- only loaded ones- so you don't have much to worry about.
+You can remove module files you won't be using by going to _showpony/modules/_. Unused modules won't be loaded into Showpony- only loaded ones- so you don't have much to worry about it.
 
 You can also remove _admin.php_ and _get-hidden-file.php_ if you don't want to support admin settings.
 
 # Cover
 
-You can add a cover by putting a file called _cover.jpg_ in the _files_ folder. This image will show up on initial load behind the menu and disappear when the user starts interacting with the Showpony.
+You can add a cover by putting a file called _cover.jpg_ in the _story_ folder. This image will show up on initial load behind the menu and disappear when the user starts interacting with the Showpony.
 
 # Locales
 
@@ -231,7 +231,7 @@ ini_set('display_errors',1);
 date_default_timezone_set('UTC');                       // The timezone we're reading times in
 
 const ROOT=__DIR__;                                     // The directory Showpony is in
-const DEFAULT_PATH='files/';                            // The path to the files we'll play
+const DEFAULT_PATH='story/';                            // The path to the story
 const DEFAULT_LANGUAGE='en';                            // If a language isn't set by the user, assume this one
 const DEFAULT_FILE_DURATION=10;				// How long files without a duration in their filename will be assumed to be
 const PRELOAD_BYTES=.5*1048576;				// How many file bytes to preload
