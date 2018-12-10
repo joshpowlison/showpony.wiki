@@ -1,12 +1,14 @@
 **v1.0.0+**
 
+**Note: Even though this module can be used for both Visual Novels and Kinetic Novels, we'll use the term Visual Novel throughout.**
+
 # Setup
 
 ## File Syntax
-Visual Novel and Kinetic Novel files have the extension "vn".
+Visual Novel files have the extension "vn". You can change the criteria for Visual Novel files by adjusting `FILE_DATA_GET_MODULES` in _showpony/settings.php_.
 
 ## File Structure
-The `resource` folder goes into the story's primary folder, along with the language and `subtitles` folders.
+The `resources` folder goes into the story's primary folder, along with the language and `subtitles` folders.
 
 * resources/
   * audio/
@@ -326,3 +328,36 @@ Let's say that you want, on clicking an input submit or button, to go to a new p
 ```
 		Where do you want to go? <input type="button" data-go="//North" value="North"> <input type="button" data-go="//South" value="South">
 ```
+
+# Subtitles
+
+Subtitles are recommended so that you can avoid Describo (like explaining audio while it's playing) while also allowing people with trouble hearing or low volume the ability to take in your Visual Novel.
+
+Subtitles are similar to video and audio structure, with some differences.
+
+Phrases that are either numbered or have no info above are based on the general time in the Visual Novel. I don't recommend using these because these are fluid based on the text in your file, and so aren't very trustworthy. But here's how to do it:
+
+```
+00:00:00.00 --> 00:01:55.00
+Listen to how slowly I can talk.
+
+2
+00:02:00.00 --> 00:02:05.00
+Shut up, Ben.
+```
+
+In the `HH:MM:SS.SS` format, you don't have to state `HH`.
+
+I DO recommend though tying times to specific audio files. You can do that like this:
+
+```
+explosion
+00:00:00.00 --> 00:00:10.00
+(explosion and screaming)
+
+destruction
+00:00:00.00 --> 00:00:15.00
+(buildings crumbling)
+```
+
+The title is the name of the object in the _.vn_ file. So if your object is called `explosion`, it's explosion here; if it's `explosion#1`, it's `explosion#1` here.
