@@ -24,4 +24,8 @@ You can also remove _admin.php_ and _get-hidden-file.php_ if you don't want to s
 
 I recommend you enable PHP's ```intl``` extension. If it's not enabled, Showpony will still work, but in the settings dropdowns languages and subtitles won't be written out in their full names: they'll be "en" instead of "English", for example.
 
-## 
+# Functions
+
+You can see the functions on the Showpony object by going to the [demo page](https://showpony.heybard.com/) and looking through the attributes below.
+
+If you'd like more details here or that would be helpful, let me know! I figure seeing it in context and in action would be more helpful though.
