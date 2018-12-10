@@ -20,6 +20,10 @@ You can remove module files you won't be using by going to _showpony/modules/_. 
 
 You can also remove _admin.php_ and _get-hidden-file.php_ if you don't want to support admin settings.
 
+## Cover
+
+You can add a cover by putting a file called _cover.jpg_ in the _files_ folder. This image will show up on initial load behind the menu and disappear when the user starts interacting with the Showpony.
+
 ## Locales
 
 I recommend you enable PHP's ```intl``` extension. If it's not enabled, Showpony will still work, but in the settings dropdowns languages and subtitles won't be written out in their full names: they'll be "en" instead of "English", for example.
