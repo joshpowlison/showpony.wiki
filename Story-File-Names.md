@@ -11,17 +11,21 @@ If you name your story files correctly, you can:
 
 ## The convention
 
-_2016-02-29 (Leap Year) 20.5.ext_
+_YYYY-MM-DD HH;MM;SS (Part Title) DR.ext_
 
-_2017-03-01 (The Adventure Begins).ext_
+_~YYYY-MM-DD HH;MM;SS (Part Title) DR.ext_
 
-_2017-11-02 15;00;00 () 15.ext_
+**Examples**
 
-_~2020-01-01 23;00;00 ()_
+_2016-02-29 (Leap Year) 20.5.mp3_
 
-_YYYY-MM-DD HH;MM;SS (Part Title) DD.ext_
+_2017-03-01 (The Adventure Begins).vn_
 
-### Hidden Char (~)
+_2017-11-02 15;00;00.jpg_
+
+_~2020-01-01 23;00;00 (Upcoming Adventure).txt_
+
+### Hidden Char: ~
 
 ~ appears before files that aren't ready to go live and keeps users from directly accessing that file. When it's time for that file to go live, Showpony will automatically remove the ~ and everyone can access it! (so in the case above, when January 1, 2020, 11 PM UTC arrives, the ~ will be removed and the file accessible).
 
@@ -37,7 +41,7 @@ The only catch: if a folder is publicly accessible (no ~ at the start), and you 
 
 You can change this character by replacing it in _.htaccess_ and in _settings.php_ with `HIDDEN_FILENAME_STARTING_CHAR`.
 
-### YYYY-MM-DD HH;MM;SS
+### Date: YYYY-MM-DD HH;MM;SS
 
 The date the part should be released. Semicolons are used instead of colons between HH;MM;SS to support Windows file naming (dagnabit Windows!).
 
@@ -49,11 +53,11 @@ Using dates will also order your files correctly, so I recommend it!
 
 Dates also allow you to tell your audience when files will be releasing- if you have one or more files starting with the Hidden Char (~), and they have dates, your audience will be told when they will release. You can set how many upcoming files to let the audience know about by setting `RELEASE_DATES` in _settings.php_, or you can remove this feature entirely be setting `RELEASE_DATES` to `0`.
 
-### Part Title
+### Title: ( )
 
-Must go between parentheses. The title for that file. If you want to have a chapter title that is shared across files, I recommend using folders instead (scroll down for that info).
+The file's title. Must go between parentheses. If you want to have a chapter title that is shared across files, I recommend using folders instead (scroll down for that info).
 
-### DD
+### Duration: DR
 
 The duration in seconds of the file. Can be a decimal value. Is optional. Can only be present if a title (or at least empty parentheses) are present before it (to separate it from the date).
 
