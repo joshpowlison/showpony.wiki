@@ -1,1 +1,27 @@
-Welcome to the showpony wiki!
+For v1.0.0+
+
+# Easy Setup
+
+1. [Download Showpony's latest release](https://github.com/Josh-Powlison/showpony/releases) (click "Source code (zip)").
+2. Put the _showpony_ folder and the _files_ folder on your website.
+3. Put your story files into _files/en/_. Your files must be in alphabetical order. You can number them with leading zeroes to make this easy, like: "001.jpg", "002.jpg", "003.jpg", and so on.
+4. Load _showpony.php_ in a sized div on your website.
+    <div class="custom-class" style="width:640px;height:480px;">
+        <script src="showpony/showpony.php"></script>
+    </div>
+
+You should now have a functional Showpony in your webpage!
+
+# Advanced Settings
+
+## Required Files
+
+You can remove module files you won't be using by going to _showpony/modules/_. Unused modules won't be loaded into Showpony- only loaded ones- so you don't have much to worry about.
+
+You can also remove _admin.php_ and _get-hidden-file.php_ if you don't want to support admin settings.
+
+## Locales
+
+I recommend you enable PHP's ```intl``` extension. If it's not enabled, Showpony will still work, but in the settings dropdowns languages and subtitles won't be written out in their full names: they'll be "en" instead of "English", for example.
+
+## 
