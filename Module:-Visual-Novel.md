@@ -23,18 +23,22 @@ The `resource` folder goes into the story's primary folder, along with the langu
       * ...
     * ...
 
-# Showpony VN Language
+# Programming Language
+
+This module has a unique programming language. It's not Ren'Py-like- it's got HTML mixed with a more concise setup. It's made to be extremely simple to read and feel powerful in your hands. We'll talk about it below!
 
 ## Show Text
 **Note: make sure you use tabs in your files!**
 
 ### Default Display
 ```
-	I wondered why the baseball was getting bigger.
+	I stopped and stared, wondering why the baseball was getting bigger.
         Then it hit me.
 ```
 
 Write a tab and then the text you want to display!
+
+Punctuation will automatically create pauses in the text, so you don't need to worry about adding any of that in manually.
 
 ### Character Names
 ```
