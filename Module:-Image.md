@@ -3,7 +3,7 @@
 # Setup
 
 ## File Syntax
-Image files have a mime type starting with "image". You can change the criteria for Video files by adjusting `FILE_DATA_GET_MODULES` in _showpony/settings.php_.
+Image files have a mime type starting with "image". You can change the criteria for Image files by adjusting `FILE_DATA_GET_MODULES` in _showpony/settings.php_.
 
 # Subtitles
 
