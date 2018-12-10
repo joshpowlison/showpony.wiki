@@ -17,4 +17,4 @@ _0038.vtt_
 
 Different modules handle subtitles different ways. Go to wiki pages for those modules to see how they handle subtitles.
 
-You can hide subtitles using ~, and they will be unhidden when the file its connected to is unhidden. So once the 5th file is unhidden in a story, _0005.vtt_ will be unhidden.
+You can hide subtitle files using ~, and they will be unhidden when the file its connected to is unhidden. So once the 5th file is unhidden in a story, _0005.vtt_ will be unhidden.
