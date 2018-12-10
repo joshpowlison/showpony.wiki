@@ -64,10 +64,23 @@ Put a `>` at the end of a line to automatically proceed to the next one!
         Stephanie::Yes, yes?!?!
         Brian::I
         + love
-        + your sister.
+        + you
+        +r sister.
 ```
 
-Add a `+` at the beginning of a line of text to append it to the current textbox, rather than replacing the existing text.
+Add a `+` at the beginning of a line of text to append it to the current textbox, rather than replacing the existing text. It'll still require clicking through to continue (unless the previous line ends with `>`).
+
+You can use this to add commands in the middle of text:
+
+```
+mech    focused
+	Mechanic::Give me a moment...>
+wait    1s
+mech    happy
+        + There we go!>
+mech    thumbs-up
+        + Good as new!
+```
 
 ### HTML
 
