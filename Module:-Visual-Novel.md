@@ -1,3 +1,5 @@
+**v1.0.0+**
+
 # Setup
 
 ## File Syntax
@@ -10,8 +12,8 @@ The `resource` folder goes into the story's primary folder, along with the langu
   * audio/
     * music.mp3
     * ...
-  * backgrounds/
-    * background.jpg
+  * images/
+    * image.jpg
     * ...
   * characters/
     * name/
@@ -26,22 +28,86 @@ The `resource` folder goes into the story's primary folder, along with the langu
 ## Show Text
 **Note: make sure you use tabs in your files!**
 
+### Default Display
 ```
-	This will show up in the textbox!
-```
-	
-```
-	Billy::This is being spoken by Billy!
-	Billy::<shake>Billy's scared...</shake> 
-	+On clicking, Billy says this immediately after on the same line because of the + at the beginning!>
-	Billy::I'm going to automatically continue with a >
+	I wondered why the baseball was getting bigger.
+        Then it hit me.
 ```
 
-You can use any HTML tags, and you can use a few special ones too:
-`<shout></shout>` `<shake></shake>` `<sing></sing>` `<fade></fade>`
-`<speed rate="1" constant></speed>`
+Write a tab and then the text you want to display!
+
+### Character Names
+```
+	Mario::It's-a me, Mario!
+        Luigi::Woo-hoo!
+        Peach::Yeah!
+	Toad::It's my turn! 
+```
+
+Put the character's name plus :: to show their name in the name tag while the text all goes in the textbox!
+
+### Automatically Proceed
+```
+	Guard::I'm sorry, I'm going to have to ask you to leave->
+	Fangirl::No! I came to see Sparkling Angel->
+        Guard::...before things get ugly.
+```
+
+Put a `>` at the end of a line to automatically proceed to the next one!
+
+### Append Text
+
+```
+	Brian::See... I wanted to... I wanted to tell you...
+        Stephanie::Yes, Brian?!
+	Brian::I... I love...
+        Stephanie::Yes, yes?!?!
+        Brian::I
+        + love
+        + your sister.
+```
+
+Add a `+` at the beginning of a line of text to append it to the current textbox, rather than replacing the existing text.
+
+### HTML
+
+You can use any HTML tags! `<span>`, `<img>`, etc.
+
+### Special Tags
+
+`<shout></shout>` makes the text appear large and return to normal size.
+
+`<shake></shake>` makes the text shake.
+
+`<sing></sing>` makes the text move up and down in a wave, like singing.
+
+`<fade></fade>` makes the text slowly fade in.
+
+`<speed rate="1" constant></speed>` adjusts the text's speed.
 
 For `<speed>`, `constant` means punctuation won't affect the text's speed. `rate` is the relative rate of text- the regular speed is multiplied by it. 0 means text appears instantly; 2 means letters appear in 2x the time; .5 means letters appear in 1/2 the time.
+
+`<speed>` also supports a value `basetime`, which sets the time a regular letter will take to appear in seconds: `<speed basetime=".01">` means a letter will take .01 seconds to appear, and punctuation will be calculated based off that. You can also set `basetime="default"`, which will set it back to normal.
+
+These tags can be nested, so if you have speed tags inside of speed tags, take care that you're getting the speed you want!
+
+### Escape Character (`\`)
+
+If you want to write a character in that normally would perform a special function, use `\`.
+
+For example, `<` will always read as the beginning of an HTML tag. If you don't want it to be read that way, you can write:
+
+```
+	Student::The professor said something about a "\<p>" tag. Ever heard of it?
+```
+
+Characters that may need to be escaped: `[ ] < > + \`
+
+If your text doesn't end up looking right, try using `\` to escape some of the letters!
+
+### Other Languages and HTML Entities
+
+You don't have to use HTML entities or funky code for special letters or characters; you can just write them directly in! They'll be translated correctly. So don't worry about that! (you might have to set `<meta charset="UTF-8">` in your webpage, but Showpony shouldn't have a problem from there)
 
 ## Characters
 ```
@@ -62,12 +128,14 @@ You can also specify an extension if you'd like. If you don't, it'll default to 
 name	excited.svg
 ```
 
-## Backgrounds
+## Images
 ```
 filename
 ```
 
 That's it!
+
+Images will default to moving behind the characters, but using `.style` you can move it in front of characters for CGs and other uses instead.
 
 ## Having multiple objects with the same files
 If you want multiple elements to use the same files, you can add info with #. This would let you have multiple characters use the same images, for example:
@@ -84,17 +152,8 @@ filename.play
 
 You must include an audio command for Showpony to know it's audio!
 
-## Special Objects
-
-A few objects are created automatically:
-
-"main" is the main textbox.
-"content" covers all of the multimedia area's content.
-"window" includes the user UI. You probably won't want to mess with this so much.
-
-If no object is specified, "main" is assumed to be used.
-
 ## Commands
+
 All objects are called the same way, and most have the same options. Commands are called this way:
 
 ```
@@ -130,7 +189,7 @@ audio.stop
 audio.loop
 audio.time		0
 audio.speed		1
-audio.volume	1
+audio.volume	        1
 ```
 
 If you don't specify an object, the assumed object will be "engine". engine is a special object with special commands:
@@ -140,16 +199,18 @@ engine.wait
 engine.go
 ```
 
+`wait` and `go` can be written without `engine.`.
+
 `wait` will force users to click to continue. If you want to wait for 5 seconds instead (skippable by clicking), you can use:
 
 ```
-engine.wait		5s
+wait		5s
 ```
 
-Remember, if you don't specify an object, "engine" will be assumed!" "go" will take you to the specified line:
+"go" can be written alone, and will take you to the specified line:
 
 ```
-.go		//Go here
+go		//Go here
 		Let's skip this line of text!
 		
 //Go here
