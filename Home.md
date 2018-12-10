@@ -134,11 +134,65 @@ You can add a cover by putting a file called _cover.jpg_ in the _files_ folder. 
 
 I recommend you enable PHP's ```intl``` extension. If it's not enabled, Showpony will still work, but in the settings dropdowns languages and subtitles won't be written out in their full names: they'll be "en" instead of "English", for example.
 
-# Functions
+# Running JavaScript on Showpony
+
+The Showpony will be created as a JS object, camel-cased with dashes removed. It's based on the last folder in the path you give it to search for the story in. If your path is just the default- _story_- your Showpony object will be called `story`. Otherwise, look below for examples in the case of subfolders:
+
+**Examples**
+
+Path: _story/comic_ -> Object: `comic`
+
+Path: _story/video-series_ -> Object: `videoSeries`
+
+## Event Listeners
+
+Showpony's window lets off the following event listeners. You'll have to check them on `showponyObject.window`:
+
+`'play'`: We've unpaused.
+
+`'pause'`: We've paused.
+
+`'timeupdate'`: We've moved in the story at least a tiny bit. Contains `detail:{file,time}` that can be checked. (Note that file will be 0 for the first file, because this is computer counting. You may have to add 1 to this value before presenting it to users.)
+
+`'end'`: We've hit the end of the story.
+
+`'fullscreenEnter'`: Showpony's entered fullscreen.
+
+`'fullscreenExit'`: Showpony's exited fullscreen.
+
+## Functions
 
 You can see the functions on the Showpony object by going to the [demo page](https://showpony.heybard.com/) and looking through the attributes below.
 
 If you'd like more details here or that would be helpful, let me know! I figure seeing it in context and in action would be more helpful though.
+
+### progress()
+
+Used to go forward. It's functionality will differ for different modules, but it will always take the user forward a bit, whether it's to the next page in a comic, an upcoming time in a video, or the next keyframe in a visual novel.
+
+`story.progress();`
+
+### regress()
+
+Used to go back. It's functionality will differ for different modules, but it will always take the user a bit back in time, whether it's to the previous page in a comic, a recent time in a video, or the previous keyframe in a visual novel.
+
+`story.regress();`
+
+### to(obj)
+
+The function you're most likely to use.
+
+`obj` is an object with the following parameters:
+
+`file`: can be absolute (1, 2, 10) or relative ('-1', '+2', '+10')
+
+`time`: can be absolute seconds (1, 2, 10) or relative seconds ('-1', '+2', '+10'). Can also be a time string ('1:00', '1:20:37') or relative time string ('+1:00', '-0:05:00').
+
+**Note: Relative values and time strings must be passed as strings.**
+
+`story.to({file:'+1'});`
+
+`story.to({time:'1:00:00'});`
 
 # Styles
 
