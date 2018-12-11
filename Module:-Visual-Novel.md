@@ -198,13 +198,19 @@ The "style" command adjusts CSS for an object. The following would start a chara
 object.style	left:-100%;
 ```
 
-This would move them to the center of the screen over the course of 1 second:
+`time` is a special type of style only usable through `object.style`. This command would move the element to the center of the screen over the course of 1 second:
 
 ```
 object.style	time:1s;left:0%;
 ```
 
 You can use any CSS styles you want! In order to animate a style though, you'll have to have set it previously. Just add "time:Xs" in order to have it animate in a way that Showpony can pause effectively!
+
+You can also set a class on an object:
+
+```
+object.class    className
+```
 
 Audio has special commands:
 
