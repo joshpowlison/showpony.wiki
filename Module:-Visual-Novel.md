@@ -104,9 +104,11 @@ You can use any HTML tags! `<span>`, `<img>`, etc.
 
 `<speed rate="1" constant></speed>` adjusts the text's speed.
 
-For `<speed>`, `constant` means punctuation won't affect the text's speed. `rate` is the relative rate of text- the regular speed is multiplied by it. 0 means text appears instantly; 2 means letters appear in 2x the time; .5 means letters appear in 1/2 the time.
+`rate` is the relative rate of text display- the regular speed is multiplied by it. 0 means text appears instantly; 2 means letters appear in 2x the time; .5 means letters appear in 1/2 the time.
 
-`<speed>` also supports a value `basetime`, which sets the time a regular letter will take to appear in seconds: `<speed basetime=".01">` means a letter will take .01 seconds to appear, and punctuation will be calculated based off that. You can also set `basetime="default"`, which will set it back to normal.
+`constant` means punctuation won't affect the text's speed. 
+
+`basetime` is also supported and sets the time a regular letter will take to appear in seconds: `<speed basetime=".01">` means a letter will take .01 seconds to appear, and punctuation will be calculated based off that. You can also set `basetime="default"`, which will set it back to normal.
 
 These tags can be nested, so if you have speed tags inside of speed tags, take care that you're getting the speed you want!
 
@@ -114,7 +116,7 @@ These tags can be nested, so if you have speed tags inside of speed tags, take c
 
 If you want to write a character in that normally would perform a special function, use `\`.
 
-For example, `<` will always read as the beginning of an HTML tag. If you don't want it to be read that way, you can write:
+For example, `<` will always read as the beginning of an HTML tag. If you want to write out the literal character `<`, you can use `\` like:
 
 ```
 	Student::The professor said something about a "\<p>" tag. Ever heard of it?
@@ -123,6 +125,8 @@ For example, `<` will always read as the beginning of an HTML tag. If you don't 
 Characters that may need to be escaped: `[ ] < > + \`
 
 If your text doesn't end up looking right, try using `\` to escape some of the letters!
+
+An `\` at the end of the line will display normally.
 
 ### Other Languages and HTML Entities
 
@@ -141,7 +145,7 @@ If you want to have multiple images, you can comma-separate them. This allows yo
 name	pose-01,eyes/excited,mouth/happy
 ```
 
-You can also specify an extension if you'd like. If you don't, it'll default to "png".
+If you don't specify a file extension, it'll assume png.
 
 ```
 name	excited.svg
@@ -156,6 +160,8 @@ That's it!
 
 Images will default to moving behind the characters, but using `.style` you can move it in front of characters for CGs and other uses instead.
 
+Assumes jpg extension.
+
 ## Having multiple objects with the same files
 If you want multiple elements to use the same files, you can add info with #. This would let you have multiple characters use the same images, for example:
 
@@ -169,7 +175,7 @@ fan#2	upset
 filename.play
 ```
 
-You must include an audio command for Showpony to know it's audio!
+You must include an audio command for Showpony to know it's audio! Assumes mp3 extension.
 
 ## Commands
 
@@ -179,10 +185,11 @@ All objects are called the same way, and most have the same options. Commands ar
 object.command-name
 ```
 
-Most of the above are actually calling a command! When a command isn't specified, the assumed command is "content":
+Most of the above are actually calling a command! When a command isn't specified, the assumed command is "content". Content can be used to specify different file types for audio and images:
 
 ```
-object.content	excited
+audio.content	song.wav
+image.content	image.svg
 ```
 
 The "style" command adjusts CSS for an object. The following would start a character off the left side of the screen:
