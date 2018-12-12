@@ -185,12 +185,20 @@ All objects are called the same way, and most have the same options. Commands ar
 object.command-name
 ```
 
-Most of the above are actually calling a command! When a command isn't specified, the assumed command is "content". Content can be used to specify different file types for audio and images:
+Most of the above are actually calling a command!
+
+### .content
+
+When a command isn't specified, the assumed command is `content`. `content` can be used to specify different file types for audio and images:
 
 ```
 audio.content	song.wav
 image.content	image.svg
 ```
+
+`content` is used to write text to a textbox, adjust character images, and so on, but again- since it's assumed as the default command, you never _have_ to specify it.
+
+### .style
 
 The "style" command adjusts CSS for an object. The following would start a character off the left side of the screen:
 
@@ -206,11 +214,29 @@ object.style	time:1s;left:0%;
 
 You can use any CSS styles you want! In order to animate a style though, you'll have to have set it previously. Just add "time:Xs" in order to have it animate in a way that Showpony can pause effectively!
 
-You can also set a class on an object:
+You can also run this on `engine`!
+
+### .class
+
+Set a class on an element.
 
 ```
 object.class    className
 ```
+
+You can also run this on `engine`!
+
+### .remove
+
+Remove an object. This can helpful if you have a lot of objects in your file, and you want to begin removing them because things are slowing down. You probably don't have to worry about this in general, though.
+
+```
+object.remove
+```
+
+You can also run this on `engine`! ...because, um, I don't know.
+
+### Audio-Unique Commands
 
 Audio has special commands:
 
@@ -226,20 +252,29 @@ audio.volume	        1
 
 If you don't specify an object, the assumed object will be "engine". engine is a special object with special commands:
 
+### engine.wait
+
+`wait` will force users to click to continue. You can also set an amount of time to wait before automatically proceeding (skippable by clicking).
+
 ```
 engine.wait
-engine.go
+engine.wait    5s
 ```
 
-`wait` and `go` can be written without `engine.`.
-
-`wait` will force users to click to continue. If you want to wait for 5 seconds instead (skippable by clicking), you can use:
+`engine` doesn't have to be specified for `wait`:
 
 ```
-wait		5s
+wait
+wait   1s
 ```
 
-"go" can be written alone, and will take you to the specified line:
+### engine.go
+
+```
+engine.go      //Go here
+```
+
+`go` can be written alone, and will take you to the specified line:
 
 ```
 go		//Go here
