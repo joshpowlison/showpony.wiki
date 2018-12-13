@@ -1,4 +1,4 @@
-**v1.0.0+ up to 44d67cc**
+**v1.0.0+ up to v 44d67cc**
 
 **Note: Even though this module can be used for both Visual Novels and Kinetic Novels, we'll use the term Visual Novel throughout.**
 
