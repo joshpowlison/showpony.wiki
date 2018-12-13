@@ -1,5 +1,7 @@
 **v1.0.0+**
 
+OUT OF DATE. NEEDS UPDATED TO NEWEST SYNTAX.
+
 **Note: Even though this module can be used for both Visual Novels and Kinetic Novels, we'll use the term Visual Novel throughout.**
 
 # Setup
