@@ -1,7 +1,5 @@
 **v1.0.0+**
 
-OUT OF DATE. NEEDS UPDATED TO NEWEST SYNTAX.
-
 **Note: Even though this module can be used for both Visual Novels and Kinetic Novels, we'll use the term Visual Novel throughout.**
 
 # Setup
@@ -10,7 +8,7 @@ OUT OF DATE. NEEDS UPDATED TO NEWEST SYNTAX.
 Visual Novel files have the extension "vn". You can change the criteria for Visual Novel files by adjusting `FILE_DATA_GET_MODULES` in _showpony/settings.php_.
 
 ## File Structure
-The `resources` folder goes into the story's primary folder, along with the language and `subtitles` folders.
+The `resources` folder goes into the story's primary folder (the same folder that has the language and `subtitles` folders).
 
 * resources/
   * audio/
@@ -18,9 +16,7 @@ The `resources` folder goes into the story's primary folder, along with the lang
     * ...
   * images/
     * image.jpg
-    * ...
-  * characters/
-    * name/
+    * character-a/
       * excited.png
       * happy.png
       * upset.png
@@ -37,7 +33,7 @@ This module has a unique programming language. It's not Ren'Py-like- it's got HT
 ### Default Display
 ```
 	I stopped and stared, wondering why the baseball was getting bigger.
-        Then it hit me.
+	Then it hit me.
 ```
 
 Write a tab and then the text you want to display!
@@ -47,8 +43,8 @@ Punctuation will automatically create pauses in the text, so you don't need to w
 ### Character Names
 ```
 	Mario::It's-a me, Mario!
-        Luigi::Woo-hoo!
-        Peach::Yeah!
+	Luigi::Woo-hoo!
+	Peach::Yeah!
 	Toad::It's my turn! 
 ```
 
@@ -58,7 +54,7 @@ Put the character's name plus :: to show their name in the name tag while the te
 ```
 	Guard::I'm sorry, I'm going to have to ask you to leave->
 	Fangirl::No! I came to see Sparkling Angel->
-        Guard::...before things get ugly.
+	Guard::...before things get ugly.
 ```
 
 Put a `>` at the end of a line to automatically proceed to the next one!
@@ -67,13 +63,13 @@ Put a `>` at the end of a line to automatically proceed to the next one!
 
 ```
 	Brian::See... I wanted to... I wanted to tell you...
-        Stephanie::Yes, Brian?!
+	Stephanie::Yes, Brian?!
 	Brian::I... I love...
-        Stephanie::Yes, yes?!?!
-        Brian::I
-        + love
-        + you
-        +r sister.
+	Stephanie::Yes, yes?!?!
+	Brian::I
+	+ love
+	+ you
+	+r sister.
 ```
 
 Add a `+` at the beginning of a line of text to append it to the current textbox, rather than replacing the existing text. It'll still require clicking through to continue (unless the previous line ends with `>`).
@@ -81,28 +77,20 @@ Add a `+` at the beginning of a line of text to append it to the current textbox
 You can use this to add commands in the middle of text:
 
 ```
-mech    focused
+mech	focused
 	Mechanic::Give me a moment...>
-wait    1s
-mech    happy
-        + There we go!>
-mech    thumbs-up
-        + Good as new!
+wait	1s
+mech	happy
+	+ There we go!>
+mech	thumbs-up
+	+ Good as new!
 ```
 
 ### HTML
 
 You can use any HTML tags! `<span>`, `<img>`, etc.
 
-### Special Tags
-
-`<shout></shout>` makes the text appear large and return to normal size.
-
-`<shake></shake>` makes the text shake.
-
-`<sing></sing>` makes the text move up and down in a wave, like singing.
-
-`<fade></fade>` makes the text slowly fade in.
+### <speed> Tag
 
 `<speed rate="1" constant></speed>` adjusts the text's speed.
 
@@ -134,50 +122,48 @@ An `\` at the end of the line will display normally.
 
 You don't have to use HTML entities or funky code for special letters or characters; you can just write them directly in! They'll be translated correctly. So don't worry about that! (you might have to set `<meta charset="UTF-8">` in your webpage, but Showpony shouldn't have a problem from there)
 
-## Characters
+## Creating Objects
+
+You can create new objects by writing the object name, one or more tabs, and then the name of the file it should call.
+
 ```
 name	excited
-
-name	upset
+name2	upset
 ```
 
-If you want to have multiple images, you can comma-separate them. This allows you to use layers!
+Files will default to the path "resources/images/[object_name]/". For example:
 
 ```
-name	pose-01,eyes/excited,mouth/happy
+ben	smile	// Will get file "resources/images/ben/smile.png"
+sarah	frown	// Will get file "resources/images/sarah/frown.png"
 ```
 
-If you don't specify a file extension, it'll assume png.
+If you don't specify a file extension, it'll assume png. But you can use whatever extensions you want. If you use an mp3 extension, it will instead search for the file in "resources/audio'.
 
 ```
-name	excited.svg
+background	forest.jpg	// Will get the file "resources/images/background/forest.jpg"
+song		theme.mp3	// Will get the file "resources/audio/theme.mp3"
 ```
 
-## Images
-```
-filename
-```
-
-That's it!
-
-Images will default to moving behind the characters, but using `.style` you can move it in front of characters for CGs and other uses instead.
-
-Assumes jpg extension.
-
-## Having multiple objects with the same files
-If you want multiple elements to use the same files, you can add info with #. This would let you have multiple characters use the same images, for example:
+You can also search from the root of the resources folder by starting the line with a /:
 
 ```
-fan#1	excited
-fan#2	upset
+forest		/images/forest	// Will go to the root of the resources folder due to starting with "/". Will get "resources/images/forest.png"
 ```
 
-## Audio
+You can also layer images:
+
 ```
-filename.play
+forest		dirt,trees,midday-light
 ```
 
-You must include an audio command for Showpony to know it's audio! Assumes mp3 extension.
+To adjust styling between characters, backgrounds, and CGs, you can call some custom classes (these are preset up for you and adjustable in the included CSS file): (see how the `class` command works below)
+
+```
+forest.class	background	// This class makes image always fill the area- no black bars around the background
+ben.class	character	// This class gives some headroom, and sticks the character to the bottom of the screen.
+drama.class	cg		// This class makes the image always fill the screen- no black bars around the CG. Also makes sure it goes above the characters.
+```
 
 ## Commands
 
@@ -223,7 +209,7 @@ You can also run this on `engine`!
 Set a class on an element.
 
 ```
-object.class    className
+object.class	className
 ```
 
 You can also run this on `engine`!
@@ -238,6 +224,17 @@ object.remove
 
 You can also run this on `engine`! ...because, um, I don't know.
 
+### .filepath
+
+Change the filepath used for the object, starting from the resources folder.
+
+```
+object.filepath		extra/	// Sets the filepath for this object to "resources/extra/"
+object			jump	// Looks for the file "resources/extra/jump.png"
+```
+
+This is only available on image and audio objects.
+
 ### Audio-Unique Commands
 
 Audio has special commands:
@@ -251,8 +248,6 @@ audio.time		0
 audio.speed		1
 audio.volume	        1
 ```
-
-If you don't specify an object, the assumed object will be "engine". engine is a special object with special commands:
 
 ### engine.wait
 
@@ -328,7 +323,7 @@ You can even nest variables!
 variable=	[one] and [two]
 one=		ONE!
 two=		TWO!
-			Come on, let's go! [variable] and THREE! and FOUR!
+		Come on, let's go! [variable] and THREE! and FOUR!
 ```
 			
 You can include HTML tags and even commands in variables!
@@ -362,13 +357,13 @@ In order to get user input, use any <input> HTML element in your text. When an <
 In order to state what variable to adjust, set a data-var attribute to your input. When the user adjusts the variables, it will be set to the value present.
 
 ```
-		What's your name? <input type="text" data-var="name"> <input type="submit" value="Continue">
+	What's your name? <input type="text" data-var="name"> <input type="submit" value="Continue">
 ```
 		
 If you want to have buttons with different values, you can also use the data-val attribute, which is only relevant for button inputs. Regular value just adjusts the button text, as normal.
 
 ```
-		Do you like me? <input type="button" data-var="like" data-val="1" value="Yes"> <input type="button" data-var="like" data-val="0" value="No">
+	Do you like me? <input type="button" data-var="like" data-val="1" value="Yes"> <input type="button" data-var="like" data-val="0" value="No">
 ```
 		
 You don't need a continue button if you use button inputs.
@@ -376,7 +371,43 @@ You don't need a continue button if you use button inputs.
 Let's say that you want, on clicking an input submit or button, to go to a new position in the text rather than just adjusting a variable. You can use data-go:
 
 ```
-		Where do you want to go? <input type="button" data-go="//North" value="North"> <input type="button" data-go="//South" value="South">
+	Where do you want to go? <input type="button" data-go="//North" value="North"> <input type="button" data-go="//South" value="South">
+```
+
+# Tips and Tricks
+
+## Including Files
+
+1. In settings.php, under `FILE_DATA_GET_MODULE`, set `'ext:php'=>'visualNovel'`
+2. Use "php" as your new Visual Novel extension
+3. You can now use PHP's include or require statements inside of the file with `<?php require 'general-script.vn'; ?>`
+
+You can even have the setting files hidden with ~, or have them in a separate folder. PHP can still grab them.
+
+This will let you create visual novel files from collections of other visual novel files.
+
+## Creating Custom Tags
+
+You can create custom tags using variables:
+
+```
+slow=		<speed rate="2">
+/slow=		</speed>
+fast=		<speed rate=".25">
+/fast=		</speed>
+instant=	<speed rate="0" constant>
+/instant=	</speed>
+item=		<span style="color:blue;font-weight:bold;">
+/item=		</span>
+```
+
+And then reuse them later on:
+
+```
+  	[slow]Slow text...[/slow]
+	[fast]Fast text![/fast]
+	[instant]Instant text![/instant]
+	You got a [item]fishing rod[/item]!
 ```
 
 # Subtitles
