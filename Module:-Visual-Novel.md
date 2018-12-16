@@ -276,20 +276,20 @@ audio.volume	        1
 
 ```
 engine.wait
-engine.wait    5s
+engine.wait	5s
 ```
 
 `engine` doesn't have to be specified for `wait`:
 
 ```
 wait
-wait   1s
+wait	1s
 ```
 
 ### engine.go
 
 ```
-engine.go      //Go here
+engine.go	//Go here
 ```
 
 `go` can be written alone, and will take you to the specified line:
@@ -301,6 +301,16 @@ go		//Go here
 //Go here
 		We're skipping to here!
 ```
+
+### engine.event
+
+```
+engine.event	dancing
+```
+
+Runs an event on the Showpony window. You can listen for it using Event Listeners.
+
+Like the other engine commands listed, you don't have to specify engine- the module will automatically know.
 
 ### Creating Objects Using Engine Commands
 
@@ -369,13 +379,13 @@ two=		TWO!
 You can include HTML tags and even commands in variables!
 
 ```
-shouting=	<shout>YES I DID, AND I'M SOOOO EXCITED!!!!</shout>
+response=	YES I DID, AND I'M SOOOO EXCITED!!!!
 		Did you know you can use variables for text?
-		[shouting]
+		[response]
 		But did you?
-		[shouting]
+		[response]
 		I'm not quite sure if you get it...
-		[shouting]
+		[response]
 ```
 
 ```
@@ -499,4 +509,4 @@ destruction
 (buildings crumbling)
 ```
 
-The title is the name of the object in the _.vn_ file. So if your object is called `explosion`, it's explosion here; if it's `explosion#1`, it's `explosion#1` here.
+The title is the name of the object. So if your object is called `explosion`, it's explosion here; if it's `destruction`, it's `destruction` here.
