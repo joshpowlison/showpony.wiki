@@ -310,7 +310,17 @@ engine.event	dancing
 
 Runs an event on the Showpony window. You can listen for it using Event Listeners.
 
-Like the other engine commands listed, you don't have to specify engine- the module will automatically know.
+Like the other engine commands listed, you don't have to specify `engine`- the module will automatically know.
+
+### engine.end
+
+```
+engine.end
+```
+
+Immediately end the file and go to the next one.
+
+You don't have to specify `engine`.
 
 ### Creating Objects Using Engine Commands
 
