@@ -281,7 +281,7 @@ go		//Go here
 		We're skipping to here!
 ```
 
-### Creating Elements
+### Creating Objects Using Engine Commands
 
 Objects can be automatically created in most cases, but maybe you don't want that or can't do that for a specific object.
 
