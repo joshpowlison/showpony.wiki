@@ -40,21 +40,13 @@ Write a tab and then the text you want to display!
 
 Punctuation will automatically create pauses in the text, so you don't need to worry about adding any of that in manually.
 
-### Character Names
-```
-	Mario::It's-a me, Mario!
-	Luigi::Woo-hoo!
-	Peach::Yeah!
-	Toad::It's my turn! 
-```
-
-Put the character's name plus :: to show their name in the name tag while the text all goes in the textbox!
-
 ### Automatically Proceed
 ```
-	Guard::I'm sorry, I'm going to have to ask you to leave->
-	Fangirl::No! I came to see Sparkling Angel->
-	Guard::...before things get ugly.
+	I'm sorry, I'm going to have to ask you to leave->
+	
+	No! I came to see Sparkling Angel->
+
+	...before things get ugly.
 ```
 
 Put a `>` at the end of a line to automatically proceed to the next one!
@@ -62,11 +54,15 @@ Put a `>` at the end of a line to automatically proceed to the next one!
 ### Append Text
 
 ```
-	Brian::See... I wanted to... I wanted to tell you...
-	Stephanie::Yes, Brian?!
-	Brian::I... I love...
-	Stephanie::Yes, yes?!?!
-	Brian::I
+	See... I wanted to... I wanted to tell you...
+
+	Yes, Brian?!
+
+	I... I love...
+
+	Yes, yes?!?!
+
+	I
 	+ love
 	+ you
 	+r sister.
@@ -78,7 +74,7 @@ You can use this to add commands in the middle of text:
 
 ```
 mech	focused
-	Mechanic::Give me a moment...>
+	Give me a moment...>
 wait	1s
 mech	happy
 	+ There we go!>
@@ -102,6 +98,29 @@ You can use any HTML tags! `<span>`, `<img>`, etc.
 
 These tags can be nested, so if you have speed tags inside of speed tags, take care that you're getting the speed you want!
 
+### Text Animations
+
+To add animation on text, add the right class to it:
+```
+	<span class="shout">I'm shouting right now!</span>
+```
+
+Some custom animations are included in the module's styles.css file.
+
+Certain animations don't just occur on appearing, but are constant. In these cases, you probably don't want them to be in unison, like for:
+
+```
+	<span class="shake">I'm scared right now!</span>
+```
+
+You probably want the letters to shake somewhat randomly, rather than the the whole text block shaking in unison.
+
+To do this, you can add `<animation offset="x">`. This will offset the constant animations for each letter.
+
+```
+	<span class="shake"><animation offset="3">I'm scared right now!</animation></span>
+```
+
 ### Escape Character (`\`)
 
 If you want to write a character in that normally would perform a special function, use `\`.
@@ -109,7 +128,7 @@ If you want to write a character in that normally would perform a special functi
 For example, `<` will always read as the beginning of an HTML tag. If you want to write out the literal character `<`, you can use `\` like:
 
 ```
-	Student::The professor said something about a "\<p>" tag. Ever heard of it?
+	The professor said something about a "\<p>" tag. Ever heard of it?
 ```
 
 Characters that may need to be escaped: `[ ] < > + \`
