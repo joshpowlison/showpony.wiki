@@ -281,6 +281,25 @@ go		//Go here
 		We're skipping to here!
 ```
 
+### Creating Elements
+
+Objects can be automatically created in most cases, but maybe you don't want that or can't do that for a specific object.
+
+In that case, you can use engine commands:
+
+```
+engine.audio		music		// Create an audio object named "music"
+engine.character	ben		// Create a character object named "ben"
+engine.textbox		thoughts	// Create a textbox object named "thoughts"
+```
+
+After you create it, you call it normally:
+```
+music.play
+ben		pose-1
+thoughts	I wonder if she'll go out with me this time...
+```
+
 ## Commenting
 
 You can create multiline comments with `/*` and `*/`. These will be parsed out of the file at runtime.
