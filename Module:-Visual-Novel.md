@@ -448,7 +448,7 @@ And then reuse them later on:
 	You got a [item]fishing rod[/item]!
 ```
 
-## Leading on text
+## Leading on Textbox Text
 
 If you try the following:
 
