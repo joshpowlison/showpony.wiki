@@ -2,6 +2,8 @@
 
 **Note: Even though this module can be used for both Visual Novels and Kinetic Novels, we'll use the term Visual Novel throughout.**
 
+**Note: In this version, functionality for interactivity isn't guaranteed (using inputs, engine.go, etc). Please wait for a future version of Showpony if you're looking to use its Visual Novel features for interactive works.**
+
 # Setup
 
 ## File Syntax
