@@ -448,6 +448,24 @@ And then reuse them later on:
 	You got a [item]fishing rod[/item]!
 ```
 
+## Leading on text
+
+If you try the following:
+
+```
+	<span style="font-size:.5em;">This text is small, and it's a long line! It's a lot of whispered text. Whisper whisper whisper whisper whisper whisper whisper whisper whisper!</span>
+```
+
+You'll find that the leading on the text (the vertical space between lines) is really large. The solution is simple: use a `<div>` instead:
+
+```
+	<div style="font-size:.5em;">This text is small, and it's a long line! It's a lot of whispered text. Whisper whisper whisper whisper whisper whisper whisper whisper whisper!</div>
+```
+
+Inline elements (like spans) can't set line-height. Only block-level elements (like divs) can adjust line height. So for different text sizes to have reasonable leading, you'll have to use block-level elements.
+
+Textbox objects are block-level elements, so if you directly adjust the font-size on it you should get the leading you want as well. But this could have undesirable side effects in some cases (depending on what related styles are using `em` sizing values), so I recommend using divs in your code instead.
+
 # Subtitles
 
 Subtitles are recommended so that you can avoid Describo (like explaining audio while it's playing) while also allowing people with trouble hearing or low volume the ability to take in your Visual Novel.
