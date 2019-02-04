@@ -205,7 +205,12 @@ Files go into the _subtitles_ folder, and into separate language folders like so
 _subtitles/en/_
 _subtitles/es/_
 
-All subtitles must be:
+If you want a subtitles folder to be for Closed Captions, end it with _-cc_, and it will be recognized in Showpony:
+
+_subtitles/en-cc/_
+_subtitles/zh-Hans-cc/_
+
+All subtitle files must be:
 1. 4 numbers long with leading zeroes
 2. vtt extension
 
