@@ -479,7 +479,7 @@ When creating character objects, you don't have to specify images. This can be r
 fade.class    background
 fade.style    background-color:black;z-index:12;opacity:1;
 
-    We'll be fading in after this text...
+	We'll be fading in after this text...
 
 fade.style    opacity:0;time:1s;
 ```
