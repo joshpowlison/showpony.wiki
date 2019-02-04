@@ -223,7 +223,7 @@ object.style	time:1s;left:0%;
 
 You can use any CSS styles you want! In order to animate a style though, you'll have to have set it previously. Just add "time:Xs" in order to have it animate in a way that Showpony can pause effectively!
 
-You can also run this on `engine`!
+You can also run this on `engine` to affect the content as a whole!
 
 ### .class
 
@@ -243,7 +243,7 @@ Remove an object. This can helpful if you have a lot of objects in your file, an
 object.remove
 ```
 
-You can also run this on `engine`! ...because, um, I don't know.
+You can also run this on `engine`! ...because, um, I don't know. Wait, that's a bad idea, don't do it.
 
 ### .filepath
 
@@ -272,30 +272,17 @@ audio.volume	        1
 
 ### engine.wait
 
-`wait` will force users to click to continue. You can also set an amount of time to wait before automatically proceeding (skippable by clicking).
+Wait until users click to continue. You can also set an amount of time to wait before automatically proceeding (skippable by clicking).
 
 ```
 engine.wait
 engine.wait	5s
 ```
 
-`engine` doesn't have to be specified for `wait`:
-
-```
-wait
-wait	1s
-```
-
 ### engine.go
 
 ```
 engine.go	//Go here
-```
-
-`go` can be written alone, and will take you to the specified line:
-
-```
-go		//Go here
 		Let's skip this line of text!
 		
 //Go here
@@ -310,8 +297,6 @@ engine.event	dancing
 
 Runs an event on the Showpony window. You can listen for it using Event Listeners.
 
-Like the other engine commands listed, you don't have to specify `engine`- the module will automatically know.
-
 ### engine.end
 
 ```
@@ -319,8 +304,6 @@ engine.end
 ```
 
 Immediately end the file and go to the next one.
-
-You don't have to specify `engine`.
 
 ### Creating Objects Using Engine Commands
 
