@@ -427,7 +427,7 @@ Let's say that you want, on clicking an input submit or button, to go to a new p
 
 You can even have the setting files hidden with ~, or have them in a separate folder. PHP can still grab them.
 
-This will let you create visual novel files from collections of other visual novel files.
+This will let you create visual novel files from collections of other visual novel files, like if you want to start every file with the same commands or the same variables.
 
 ## Creating Custom Tags
 
@@ -470,6 +470,21 @@ You'll find that the leading on the text (the vertical space between lines) is r
 Inline elements (like spans) can't set line-height. Only block-level elements (like divs) can adjust line height. So for different text sizes to have reasonable leading, you'll have to use block-level elements.
 
 Textbox objects are block-level elements, so if you directly adjust the font-size on it you should get the leading you want as well. But this could have undesirable side effects in some cases (depending on what related styles are using `em` sizing values), so I recommend using divs in your code instead.
+
+## Flat-Color Backgrounds
+
+When creating character objects, you don't have to specify images. This can be really useful for creating flat-color backgrounds that can end up being used just as plain backgrounds, or for transitions like fade-ins and fade-outs:
+
+```
+fade.class    background
+fade.style    background-color:black;z-index:12;opacity:1;
+
+    We'll be fading in after this text...
+
+fade.style    opacity:0;time:1s;
+```
+
+You could also use gradients instead.
 
 # Subtitles
 
