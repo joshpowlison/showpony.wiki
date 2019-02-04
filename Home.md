@@ -25,15 +25,15 @@ If you name your story files correctly, you can:
 
 ## The convention
 
-_YYYY-MM-DD HH;MM;SS (Part Title) DR.ext_
+_Q$YYYY-MM-DD HH;MM;SS (Part Title) DR.ext_
 
-_~YYYY-MM-DD HH;MM;SS (Part Title) DR.ext_
+_~Q$YYYY-MM-DD HH;MM;SS (Part Title) DR.ext_
 
 **Examples**
 
-_2016-02-29 (Leap Year) 20.5.mp3_
+_1$2016-02-29 (Leap Year) 20.5.mp3_
 
-_2017-03-01 (The Adventure Begins).vn_
+_0$2017-03-01 (The Adventure Begins).vn_
 
 _2017-11-02 15;00;00.jpg_
 
@@ -54,6 +54,19 @@ You can still access ~ files from the server side, and using the admin console y
 The only catch: if a folder is publicly accessible (no ~ at the start), and you go to the directory, it will show as 403, not 404. This is important: you need to make sure folders are hidden if you want nobody to discover that the folder exists. Otherwise, the 403 will confirm that the folder exists.
 
 You can change this character by replacing it in _.htaccess_ and in _settings.php_ with `HIDDEN_FILENAME_STARTING_CHAR`.
+
+### Quality: Q$
+
+Showpony allows you to have multiple qualities set up for the same files.
+
+_$0_: lowest quality
+_$1_: higher quality
+_$2_: still higher quality
+...
+
+...and so on.
+
+You can set the names for each tier of quality in _settings.php_ in `QUALITY_NAMES`.
 
 ### Date: YYYY-MM-DD HH;MM;SS
 
@@ -238,10 +251,20 @@ date_default_timezone_set('UTC');                       // The timezone we're re
 const ROOT=__DIR__;                                     // The directory Showpony is in
 const DEFAULT_PATH='story/';                            // The path to the story
 const DEFAULT_LANGUAGE='en';                            // If a language isn't set by the user, assume this one
+const DEFAULT_SUBTITLES=null;				// If subtitles aren't set by the user, assume this one
+const DEFAULT_QUALITY=1;				// If quality level isn't set by the user, assume this one
 const DEFAULT_FILE_DURATION=10;				// How long files without a duration in their filename will be assumed to be
 const PRELOAD_BYTES=.5*1048576;				// How many file bytes to preload
 const RELEASE_DATES=1;					// How many upcoming files to show release dates for
 const HIDDEN_FILENAME_STARTING_CHAR='~';	        // Change in .htaccess too, to block direct URL access
+
+// The names of varying levels of quality, if needed. From lowest to highest.
+const QUALITY_NAMES=[
+	'480p'		// 0$
+	,'720p'		// 1$
+	,'1080p'	// 2$
+	,'4K'		// 3$
+];
 
 const FILE_DATA_GET_MODULE=[
 	'default'               =>	null
