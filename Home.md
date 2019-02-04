@@ -57,7 +57,7 @@ You can change this character by replacing it in _.htaccess_ and in _settings.ph
 
 ### Quality: Q$
 
-Showpony allows you to have multiple qualities set up for the same files.
+Showpony allows you to have multiple qualities set up for the same files. For example, you could have videos in 480p, 720p, and 1080p.
 
 _$0_: lowest quality
 _$1_: higher quality
@@ -66,7 +66,11 @@ _$2_: still higher quality
 
 ...and so on.
 
-You can set the names for each tier of quality in _settings.php_ in `QUALITY_NAMES`.
+You can set the names for each tier of quality in _settings.php_ in `QUALITY_NAMES`. These names will show up in the menu's quality popup.
+
+If not all files in your story are available at the same levels of quality, no worries- just make sure that every file has at least a _0$_ quality variant (no quality variant specified will default to _0$_) and doesn't have any gaps between _0$_ and the highest level you have available for that file. Showpony will get up to the quality requested, whatever you have available.
+
+Everything else in the filename must stay exactly the same if you use this method- date to go live, title, etc.
 
 ### Date: YYYY-MM-DD HH;MM;SS
 
