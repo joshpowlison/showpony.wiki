@@ -245,17 +245,6 @@ object.remove
 
 You can also run this on `engine`! ...because, um, I don't know. Wait, that's a bad idea, don't do it.
 
-### .filepath
-
-Change the filepath used for the object, starting from the resources folder.
-
-```
-object.filepath		extra/	// Sets the filepath for this object to "resources/extra/"
-object			jump	// Looks for the file "resources/extra/jump.png"
-```
-
-This is only available on image and audio objects.
-
 ### Audio-Unique Commands
 
 Audio has special commands:
