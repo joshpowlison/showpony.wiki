@@ -408,6 +408,22 @@ Let's say that you want, on clicking an input submit or button, to go to a new p
 
 # Tips and Tricks
 
+## Boosting Movement Performance
+
+When moving characters around, you can use the styles `left`, `top`, and so on. But although this is easy, it isn't isn't very performant.
+
+Instead, try using `transform:translate(0,0)`:
+
+```
+// Slower
+james.style	time:1s;left:-100%;
+
+// Faster
+james.style	times:1s;transform:translate(-100%,0);
+```
+
+If you are timing other transformation animations in a way desynced from character movement (like scale, rotation, etc), this might be impossible, but for most cases you should be good.
+
 ## Including Files
 
 1. In settings.php, under `FILE_DATA_GET_MODULE`, set `'ext:php'=>'visualNovel'`
