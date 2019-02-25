@@ -225,6 +225,8 @@ You can use any CSS styles you want! In order to animate a style though, you'll 
 
 You can also run this on `engine` to affect the content as a whole!
 
+**Note: I don't recommend using `left` for most character movement. Instead, read the advice under Tips and Tricks: Preventing Jerky Movement. Using `left` will allow any other transformations to work, so for the sake of compatible code, I'm using it in the example here.**
+
 ### .class
 
 Set a class on an element.
@@ -408,11 +410,11 @@ Let's say that you want, on clicking an input submit or button, to go to a new p
 
 # Tips and Tricks
 
-## Boosting Movement Performance
+## Preventing Jerky Movement
 
-When moving characters around, you can use the styles `left`, `top`, and so on. But although this is easy, it isn't isn't very performant.
+When moving characters around, you can use the styles `left`, `top`, and so on. But although this is easy, it isn't performant. Maybe you've tested on mobile or a weaker computer and are seeing "jerky" movement for what seems like it should be simply moving a character across the screen.
 
-Instead, try using `transform:translate(0,0)`:
+I'd recommend you always use `transform:translate(0,0)` instead:
 
 ```
 // Slower
@@ -422,7 +424,7 @@ james.style	time:1s;left:-100%;
 james.style	times:1s;transform:translate(-100%,0);
 ```
 
-If you are timing other transformation animations in a way desynced from character movement (like scale, rotation, etc), this might be impossible, but for most cases you should be good.
+If you are timing other transformation animations in a way desynced from character movement (like scale, rotation, etc), this might be impossible, but for most cases you should be good. That's one case where you might want to use `left`, `top`, and so on.
 
 ## Including Files
 
