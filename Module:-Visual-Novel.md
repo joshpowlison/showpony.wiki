@@ -137,6 +137,12 @@ Characters that may need to be escaped: `[ ] < > + \`
 
 If your text doesn't end up looking right, try using `\` to escape some of the letters!
 
+You can also prevent pauses at punctuation with `\`. This is especially useful when punctuation is used for personal titles:
+
+```
+	But St\. Francis, how will they a-see-see?
+```
+
 An `\` at the end of the line will display normally.
 
 ### Other Languages and HTML Entities
