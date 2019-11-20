@@ -397,6 +397,26 @@ variable+	1
 variable-	1
 ```
 
+You can use comparison operators as well. The left side can be anything, but if you use a variable name that variable's value will be used. Available comparison operators are `== != > < >= <=`.
+
+If the comparison evaluates to true, we will read the next line. If it evaluates to false, we will skip the next line.
+
+```
+// If we have enough money, we'll go to // Success, otherwise, we'll skip that line and go to // Failure
+money>=		50
+engine.go	// Success
+engine.go	// Failure
+```
+
+We can also use Regex in `==` and `!=` checks:
+```
+		Hello, [name]!
+name!=		/poop/i
+		...wait, is that actually your name?
+
+		I'm very pleased to meet you!
+```
+
 ## User input
 
 To set up buttons for branching paths, set `goto` attributes on some of your elements.
