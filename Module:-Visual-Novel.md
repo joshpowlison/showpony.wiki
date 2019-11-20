@@ -88,17 +88,17 @@ mech	thumbs-up
 
 You can use any HTML tags! `<span>`, `<img>`, etc.
 
-### <speed> Tag
+### Adjusting Text Speed and Punctuation Pauses
 
-`<speed rate="1" constant></speed>` adjusts the text's speed.
+You can adjust text's display and speed by using these attributes on any HTML elements.
 
-`rate` is the relative rate of text display- the regular speed is multiplied by it. 0 means text appears instantly; 2 means letters appear in 2x the time; .5 means letters appear in 1/2 the time.
+`<span rate=".5" constant></span>` will double the text's speed while not pausing for punctuation.
 
-`constant` means punctuation won't affect the text's speed. 
+`rate` is the relative rate of text display- the regular time to display an individual character (letter) is multiplied by it. 0 means text appears instantly; 2 means letters appear in 2x the time; .5 means letters appear in 1/2 the time. So lower is faster, and higher is slower.
+
+`constant` means you won't pause for punctuation. You can also specify `constant="true"` or `constant="false"`, which is useful if you're nesting tags with different constant values.
 
 `basetime` is also supported and sets the time a regular letter will take to appear in seconds: `<speed basetime=".01">` means a letter will take .01 seconds to appear, and punctuation will be calculated based off that. You can also set `basetime="default"`, which will set it back to normal.
-
-These tags can be nested, so if you have speed tags inside of speed tags, take care that you're getting the speed you want!
 
 ### Text Animations
 
@@ -117,10 +117,10 @@ Certain animations don't just occur on appearing, but are constant. In these cas
 
 You probably want the letters to shake somewhat randomly, rather than the the whole text block shaking in unison.
 
-To do this, you can add `<animation offset="x">`. This will offset the constant animations for each letter.
+To do this, you can use the attribute `animationoffset`. This will offset the constant animations for each letter.
 
 ```
-	<span class="shake"><animation offset="3">I'm scared right now!</animation></span>
+	<span class="shake" animationoffset="3">I'm scared right now!</span>
 ```
 
 ### Escape Character (`\`)
