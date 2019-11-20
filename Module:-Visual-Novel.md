@@ -2,7 +2,7 @@
 
 **Note: Even though this module can be used for both Visual Novels and Kinetic Novels, we'll use the term Visual Novel throughout.**
 
-**Note: In this version, functionality for interactivity isn't guaranteed (using inputs, engine.go, etc). Please wait for a future version of Showpony if you're looking to use its Visual Novel features for interactive works.**
+**Note: In this version, functionality for interactivity isn't guaranteed (using inputs, engine.go, etc). Feel free to use Showpony for visual novels, but many functions are missing and I can't deem it production ready.**
 
 # Setup
 
@@ -178,7 +178,7 @@ You can also search from the root of the resources folder by starting the line w
 forest		/images/forest	// Will go to the root of the resources folder due to starting with "/". Will get "resources/images/forest.png"
 ```
 
-You can also layer images:
+You can layer images:
 
 ```
 forest		dirt,trees,midday-light
@@ -190,6 +190,12 @@ To adjust styling between characters, backgrounds, and CGs, you can call some cu
 forest.class	background	// This class makes image always fill the area- no black bars around the background
 ben.class	character	// This class gives some headroom, and sticks the character to the bottom of the screen.
 drama.class	cg		// This class makes the image always fill the screen- no black bars around the CG. Also makes sure it goes above the characters.
+```
+
+You can also layer audio. This allows you to enable and disable music layers depending on what's happening in your story:
+
+```
+music		drums.mp3,foreboding-bassline.mp3
 ```
 
 ## Commands
@@ -279,10 +285,10 @@ engine.wait	5s
 ### engine.go
 
 ```
-engine.go	//Go here
+engine.go	// Go here
 		Let's skip this line of text!
 		
-//Go here
+// Go here
 		We're skipping to here!
 ```
 
@@ -338,9 +344,9 @@ You can create multiline comments with `/*` and `*/`. These will be parsed out o
 You can create singleline comments with `//`. These will remain, because they can be used with `engine.go` to send you to a specific spot!
 
 ```
-engine.go		//Excited
+engine.go		// Excited
 
-//Excited
+// Excited
 		I am WAY too pumped about this date.
 ```
 
@@ -387,31 +393,35 @@ You can adjust values with operations as well:
 
 ```
 variable=	1
-variable+=	1
-variable-=	1
+variable+	1
+variable-	1
 ```
 
 ## User input
-In order to get user input, use any <input> HTML element in your text. When an <input> element is present, the user won't be able to click through to the next section without selecting an option; so if you have an <input type="text"> element, make sure you also have an <input type="submit"> element present too!
 
-In order to state what variable to adjust, set a data-var attribute to your input. When the user adjusts the variables, it will be set to the value present.
-
-```
-	What's your name? <input type="text" data-var="name"> <input type="submit" value="Continue">
-```
-		
-If you want to have buttons with different values, you can also use the data-val attribute, which is only relevant for button inputs. Regular value just adjusts the button text, as normal.
+To set up buttons for branching paths, set `goto` attributes on some of your elements.
 
 ```
-	Do you like me? <input type="button" data-var="like" data-val="1" value="Yes"> <input type="button" data-var="like" data-val="0" value="No">
-```
-		
-You don't need a continue button if you use button inputs.
+		Which way should we go?<br><button goto="// Left">Left</button><br><button goto="// Right">Right</button>
 
-Let's say that you want, on clicking an input submit or button, to go to a new position in the text rather than just adjusting a variable. You can use data-go:
+// Left
+		You go left.
+
+// Right
+		You go right.
+```
+
+The reader will not be able to continue without selecting an option. The `goto` attribute works the same as the `engine.go` command.
+
+If you want to store text put in by the reader through (for example, their name), you'll need to use an input. If you don't include a button, they can progress as normal, but might accidentally progress by clicking outside the name area, so I recommend adding a button as well and using `goto`.
+
+The variable you set by the input is set by the `name` attribute. You can call it as normal afterwards.
 
 ```
-	Where do you want to go? <input type="button" data-go="//North" value="North"> <input type="button" data-go="//South" value="South">
+		Who are you?<input name="player" type="text"><br><button goto="// Ready">Submit</button>
+
+// Ready
+		How did you get into this mess, [player]?
 ```
 
 # Tips and Tricks
