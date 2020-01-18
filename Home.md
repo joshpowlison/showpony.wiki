@@ -258,7 +258,7 @@ story.paused = 'toggle';	// Plays if paused, and pauses if playing the Showpony
 
 If you want to override Showpony's base styles without editing the base files, create a file callsed *styles.css* inside of your main story folder. You can add any styles in there that you may want.
 
-You can also add a special type of media queries by creating a special file called *media-queries.css* in your main story folder. These queries check the size of your Showpony window rather than the size of the overall browser window to make changes.
+You can also add showpony queries to this file. These queries check the size of your Showpony window rather than the size of the overall browser window to make changes.
 
 To make these queries, prepend them with `@showpony` instead of `@media`:
 
