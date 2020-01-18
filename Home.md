@@ -256,7 +256,24 @@ story.paused = 'toggle';	// Plays if paused, and pauses if playing the Showpony
 
 # Styles
 
-Showpony has its own stylesheet, but each module also has their own stylesheet. You may have to go into a module's stylesheet to make the tweaks you want, or you can overwrite it with another stylesheet. You may have to place a new stylesheet into the body though, to make sure it comes after and not before any styles that Showpony loads in.
+If you want to override Showpony's base styles without editing the base files, create a file callsed *styles.css* inside of your main story folder. You can add any styles in there that you may want.
+
+You can also add a special type of media queries by creating a special file called *media-queries.css* in your main story folder. These queries check the size of your Showpony window rather than the size of the overall browser window to make changes.
+
+To make these queries, prepend them with `@showpony` instead of `@media`:
+
+```
+@showpony (max-width:600px){
+	.m-vn-textbox:not(.name){
+		left:0;
+		right:0;
+		bottom:0;
+		min-height:2.5em;
+	}
+}
+```
+
+We will be adding support for more `@showpony` queries over time, but make sure that what you're trying to accomplish wouldn't be better solved by using a regular `@media` query before trying an `@showpony` query.
 
 # Subtitles
 
